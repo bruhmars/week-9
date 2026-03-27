@@ -1,0 +1,63 @@
+<html>
+    <head>
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>    
+    </head>
+     
+    <body style="background-color: rgb(92, 90, 90);">
+        <div style="display: flex; justify-content: space-between; padding: 0px 100px;">
+            <div id="notes">
+                loading...
+            </div>
+
+            <div>
+                <input type="text" id="userNote"/>
+                <button onclick="addNote()">create new note</button>
+            </div>
+        </div>
+
+        <script>
+
+            async function addNote(){
+                await axios.post("http://localhost:3000/notes", {
+                    note: document.getElementById("userNote").value
+                }, {
+                    headers :{
+                        token: localStorage.getItem("token")
+                    }
+                })
+
+                //show the todo in frontend 
+                const newNode = document.createElement("div"); 
+
+                newNode.innerHTML = document.getElementById("userNote").value; 
+                document.getElementById("notes").appendChild(newNode); 
+
+                //make the inputbox empty
+                document.getElementById("userNote").value = "";
+            } 
+
+            async function getNotes(){
+                //fetch & axios 
+                const response = await axios.get("http://localhost:3000/notes", {
+                    headers: {
+                        token: localStorage.getItem("token")
+                    }
+                }); 
+                console.log(response.data.notes); 
+                
+                //after the notes come 
+                document.getElementById("notes").innerHTML = ""; 
+                
+                for(let i=0; i<notes.length; i++){
+                    const noteNote = document.createElement("div"); //in memory div variable 
+                    noteNote.innerHTML = notes[i].note; //was noteNote 
+                    document.getElementById("notes").appendChild(noteNote); //here too was noteNote
+                }
+            }
+            getNotes(); 
+
+
+        </script>
+        
+    </body>
+</html>
